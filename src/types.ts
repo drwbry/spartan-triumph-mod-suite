@@ -1,5 +1,6 @@
 export interface SentimentResult {
   label: 'positive' | 'negative' | 'neutral';
+  /** Float in [0.0, 1.0]. Values outside this range break the toxicity bar in PostCard. */
   toxicity: number;
   flagged_keywords: string[];
 }
