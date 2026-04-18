@@ -24,7 +24,7 @@ export function usePosts(subreddit: string) {
 export function useAlerts(subreddit: string): Alert[] {
   const { data } = usePosts(subreddit);
   return (data?.posts ?? [])
-    .filter(p => (p.sentiment?.toxicity ?? 0) > 0.7 || (p.sentiment?.flagged_keywords.length ?? 0) > 0)
+    .filter(p => (p.sentiment?.toxicity ?? 0) > 0.7 || (p.sentiment?.flagged_keywords?.length ?? 0) > 0)
     .map(p => ({
       post: p,
       reason: (p.sentiment?.toxicity ?? 0) > 0.7 ? 'high_toxicity' : 'keyword_match',
