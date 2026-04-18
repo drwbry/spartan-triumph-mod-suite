@@ -22,7 +22,7 @@ export function SentimentFeed({ subreddit }: Props) {
 
   return (
     <div className="space-y-3">
-      {data.posts.map(post => (
+      {(data?.posts ?? []).map(post => (
         <PostCard key={post.id} post={post} subreddit={subreddit} />
       ))}
     </div>
