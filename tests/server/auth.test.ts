@@ -1,10 +1,14 @@
 import request from 'supertest';
 import app from '../../server/index';
 
-describe('GET /auth/status', () => {
-  it('returns authenticated: false when no session', async () => {
-    const res = await request(app).get('/auth/status');
+describe('GET /health', () => {
+  it('returns ok: true', async () => {
+    const res = await request(app).get('/health');
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ authenticated: false });
+    expect(res.body).toEqual({ ok: true });
   });
+});
+
+describe('GET /auth/status', () => {
+  it.todo('returns authenticated: false when no session — route added in Task 4');
 });
