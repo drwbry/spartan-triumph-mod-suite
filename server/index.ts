@@ -1,12 +1,13 @@
 import 'dotenv/config';
 import express from 'express';
 import { sessionMiddleware } from './middleware/session';
+import authRouter from './routes/auth';
 
 const app = express();
 app.use(express.json());
 app.use(sessionMiddleware);
+app.use('/auth', authRouter);
 
-// Routes mounted in later tasks
 app.get('/health', (_req, res) => res.json({ ok: true }));
 
 if (process.env.NODE_ENV !== 'test') {

@@ -10,5 +10,17 @@ describe('GET /health', () => {
 });
 
 describe('GET /auth/status', () => {
-  it.todo('returns authenticated: false when no session — route added in Task 4');
+  it('returns authenticated: false when no session', async () => {
+    const res = await request(app).get('/auth/status');
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ authenticated: false });
+  });
+});
+
+describe('POST /auth/logout', () => {
+  it('destroys session and returns ok', async () => {
+    const res = await request(app).post('/auth/logout');
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ ok: true });
+  });
 });
