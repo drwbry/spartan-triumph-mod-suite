@@ -32,7 +32,7 @@ export function QuickActions({ postId, permalink, subreddit }: Props) {
         href={permalink}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-1 text-xs px-2 py-1 rounded border border-zinc-300 text-zinc-600 hover:bg-zinc-50 transition-colors"
+        className={`flex items-center gap-1 text-xs px-2 py-1 rounded border border-zinc-300 text-zinc-600 hover:bg-zinc-50 transition-colors${isPending ? ' pointer-events-none opacity-40' : ''}`}
       >
         <ExternalLink size={11} />
         Open
