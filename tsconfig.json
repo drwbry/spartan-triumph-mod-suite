@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "baseUrl": "."
   },
-  "include": ["src", "tests/client"]
+  "include": ["src", "tests/client", "tests/setup.ts"]
 }
