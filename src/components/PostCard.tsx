@@ -42,7 +42,7 @@ export function PostCard({ post, subreddit }: Props) {
 
       {(post.sentiment?.flagged_keywords?.length ?? 0) > 0 && (
         <p className="text-xs text-red-600 font-medium">
-          Flagged: {post.sentiment!.flagged_keywords.join(', ')}
+          Flagged: {post.sentiment?.flagged_keywords?.join(', ')}
         </p>
       )}
 
