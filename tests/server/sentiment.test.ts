@@ -10,7 +10,6 @@ vi.mock('@anthropic-ai/sdk', () => {
   };
 });
 
-import Anthropic from '@anthropic-ai/sdk';
 import * as AnthropicMod from '@anthropic-ai/sdk';
 import { analyzeSentiment } from '../../server/lib/sentiment';
 
